@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MegaSEO</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --p1:#14b8a6;
+    --p2:#0b7a6f;
+    --p3:#0b1220;
+    --bg:#ffffff;
+    --card:#ffffff;
+    --border:#e7e9ec;
+    --text-secondary:#6b7280;
+    --text-muted:#9ca3af;
+    --tint:#e6f7f4;
+    --navy-tint:#eef1f6;
+    --amber-tint:#fdf3e3;
+    --amber-text:#966a15;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:#f4f5f7;
+    padding:24px;
+    color:var(--p3);
+  }
+  .shell{
+    display:flex;
+    max-width:1400px;
+    margin:0 auto;
+    background:var(--bg);
+    border:0.5px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    min-height:820px;
+  }
+  .sidebar{
+    width:200px;
+    flex-shrink:0;
+    border-right:0.5px solid var(--border);
+    padding:24px 16px;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    margin-bottom:28px;
+  }
+  .brand img{height:26px; display:block;}
+  .nav-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:9px 12px;
+    border-radius:8px;
+    font-size:13.5px;
+    color:var(--text-secondary);
+    text-decoration:none;
+  }
+  .nav-item svg{width:17px; height:17px; flex-shrink:0; stroke:var(--text-secondary);}
+  .nav-item.active svg{stroke:var(--p2);}
+  .nav-item.active{
+    background:var(--tint);
+    color:var(--p2);
+    font-weight:500;
+  }
+  .spacer{flex:1;}
+  .main{
+    flex:1;
+    padding:28px 32px;
+  }
+  .top-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:22px;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  h1{
+    margin:0;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:24px;
+    font-weight:600;
+  }
+  h2.section-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    margin:28px 0 12px;
+  }
+  .filters{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .filter-btn{
+    border:none;
+    background:var(--navy-tint);
+    color:var(--text-secondary);
+    font-family:inherit;
+    font-size:12.5px;
+    font-weight:500;
+    padding:7px 14px;
+    border-radius:20px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    transition:background .15s,color .15s;
+  }
+  .filter-btn i{font-size:15px;}
+  .filter-btn.active{
+    background:var(--tint);
+    color:var(--p2);
+  }
+  .filter-btn:hover:not(.active){
+    background:#e4e6ea;
+  }
+
+  /* Grid card system (shared with dashboard) */
+  .grid3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:14px;
+  }
+  .grid2{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+    margin-bottom:14px;
+  }
+  .card{
+    border:0.5px solid var(--border);
+    border-radius:14px;
+    padding:16px 18px;
+    background:var(--card);
+  }
+  .card-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:6px;
+  }
+  .card-label{
+    font-size:13px;
+    color:var(--text-secondary);
+  }
+  .badge{
+    font-size:11.5px;
+    padding:3px 9px;
+    border-radius:20px;
+    background:var(--tint);
+    color:var(--p2);
+    font-weight:500;
+  }
+  .badge.down{background:var(--amber-tint); color:var(--amber-text);}
+  .stat{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:26px;
+    font-weight:600;
+    margin:0 0 10px;
+    color:var(--p3);
+  }
+  .stat small{
+    font-size:14px;
+    font-weight:500;
+    color:var(--text-muted);
+  }
+  .axis-label{font-size:8px; fill:var(--text-muted);}
+  .month-label{font-size:7.5px; fill:var(--text-muted);}
+  .bar-val{font-size:8.5px; fill:var(--p3); font-weight:600;}
+
+  /* Row list system (shared with tasks) */
+  .task-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    border:0.5px solid var(--border);
+    border-radius:12px;
+    padding:14px 18px;
+    margin-bottom:10px;
+    background:#ffffff;
+  }
+  .task-title{
+    font-size:14px;
+    font-weight:500;
+    color:var(--p3);
+  }
+  .task-meta{
+    font-size:12px;
+    color:var(--text-muted);
+    margin-top:3px;
+  }
+  .task-tags{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-shrink:0;
+  }
+  .tag{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-size:12px;
+    font-weight:500;
+    padding:5px 11px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .tag i, .tag svg{font-size:14px; width:14px; height:14px;}
+  .tag.category{
+    background:var(--navy-tint);
+    color:var(--text-secondary);
+  }
+  .tag.status-progress{background:var(--tint); color:var(--p2);}
+  .tag.status-upcoming{background:var(--navy-tint); color:var(--text-secondary);}
+  .tag.status-awaiting{background:var(--amber-tint); color:var(--amber-text);}
+  .tag.status-completed{background:var(--p1); color:#ffffff;}
+
+  .empty-state{
+    text-align:center;
+    padding:60px 20px;
+    color:var(--text-muted);
+    font-size:14px;
+  }
+
+  /* File row icon */
+  .file-icon{
+    width:38px;
+    height:38px;
+    border-radius:9px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .file-icon svg{width:19px; height:19px; stroke:#ffffff;}
+  .file-icon.pdf{background:#c0392b;}
+  .file-icon.doc{background:#0b7a6f;}
+  .file-icon.csv{background:#14b8a6;}
+  .file-icon.img{background:#0b1220;}
+  .file-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    border:0.5px solid var(--border);
+    border-radius:12px;
+    padding:12px 16px;
+    margin-bottom:10px;
+    background:#ffffff;
+  }
+  .file-info{flex:1; min-width:0;}
+  .file-name{font-size:14px; font-weight:500; color:var(--p3);}
+  .file-meta{font-size:12px; color:var(--text-muted); margin-top:2px;}
+  .file-download{
+    width:32px; height:32px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--navy-tint); flex-shrink:0; cursor:pointer;
+  }
+  .file-download svg{width:15px; height:15px; stroke:var(--text-secondary);}
+
+  /* Recap card */
+  .recap-card{
+    border:0.5px solid var(--border);
+    border-radius:14px;
+    padding:18px 20px;
+    margin-bottom:12px;
+    background:#ffffff;
+  }
+  .recap-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:10px;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .recap-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:15.5px;
+    font-weight:600;
+    margin:0 0 3px;
+  }
+  .recap-period{font-size:12px; color:var(--text-muted);}
+  .recap-stats{
+    display:flex;
+    flex-wrap:wrap;
+    margin:12px 0 12px;
+  }
+  .recap-stats > div{margin-right:26px;}
+  .recap-stat-label{font-size:11.5px; color:var(--text-muted); margin-bottom:2px;}
+  .recap-stat-val{font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; color:var(--p3);}
+  .recap-stat-val.up{color:var(--p2);}
+  .recap-highlights{
+    list-style:none;
+    padding:0;
+    margin:0 0 14px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .recap-highlights li{
+    font-size:13px;
+    color:var(--p3);
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+  }
+  .recap-highlights svg{width:14px; height:14px; stroke:var(--p1); flex-shrink:0; margin-top:2px;}
+  .recap-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:12.5px;
+    font-weight:500;
+    color:var(--p2);
+    background:var(--tint);
+    padding:7px 14px;
+    border-radius:20px;
+    cursor:pointer;
+  }
+  .recap-cta svg{width:14px; height:14px; stroke:var(--p2);}
+
+  .list-title{font-size:13px; color:var(--text-secondary); margin:0 0 2px;}
+  .list-stat{font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600; margin:0 0 12px; color:var(--p3);}
+  .row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#f7f8f9;
+    border-radius:9px;
+    padding:9px 12px;
+    font-size:13px;
+    margin-bottom:8px;
+  }
+  .row span{color:var(--p3); display:flex; align-items:center; gap:8px;}
+  .row i.trail{font-size:15px; color:var(--text-muted); display:flex; align-items:center; justify-content:center;}
+  .row i.lead{font-size:15px; color:var(--p1); flex-shrink:0;}
+  .row.done span{text-decoration:line-through; color:var(--text-muted);}
+  .row.done i.trail{
+    color:#ffffff;
+    background:var(--p1);
+    border-radius:50%;
+    width:18px;
+    height:18px;
+    font-size:12px;
+  }
+  .check-badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:var(--p1);
+    flex-shrink:0;
+  }
+  .row.done i.lead{color:var(--p1); text-decoration:none;}
+  .row.cta{
+    background:var(--tint);
+    color:var(--p2);
+    cursor:pointer;
+  }
+  .row.cta span{color:var(--p2); font-weight:500;}
+  .row.cta i.trail{color:var(--p2);}
+  .row.cta i.lead{color:var(--p2);}
+  .row .pending{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:15px;
+    height:15px;
+    border-radius:50%;
+    border:1.5px solid var(--text-muted);
+    font-size:0;
+  }
+
+  /* SPA view switching */
+  .view{display:none;}
+  .view.active{display:block;}
+
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="sidebar">
+    <div class="brand"><img src="data:image/png;base64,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" alt="MegaSEO logo"></div>
+    <a class="nav-item active" href="#" data-view="dashboard" onclick="showView('dashboard'); return false;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a class="nav-item" href="#" data-view="tasks" onclick="showView('tasks'); return false;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 6l1 1 2-2"/><path d="M4 12l1 1 2-2"/><path d="M4 18l1 1 2-2"/></svg>
+      Tasks
+    </a>
+    <a class="nav-item" href="#" data-view="analytics" onclick="showView('analytics'); return false;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M4 19V9l4-3 5 4 5-6v11"/></svg>
+      Analytics
+    </a>
+    <a class="nav-item" href="#" data-view="files" onclick="showView('files'); return false;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+      Files
+    </a>
+    <a class="nav-item" href="#" data-view="recaps" onclick="showView('recaps'); return false;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+      Recaps
+    </a>
+    <div class="spacer"></div>
+    <a class="nav-item" href="#" onclick="return false;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      Settings
+    </a>
+    <a class="nav-item" href="#" onclick="return false;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+      Logout
+    </a>
+  </div>
+  <div style="flex:1; overflow-y:auto;">
+  <div class="view active" id="view-dashboard">
+<div class="main">
+    <h1>Dashboard</h1>
+
+    <div class="grid3">
+
+      <!-- Organic traffic -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">Organic traffic</span>
+          <span class="badge">+18.6%</span>
+        </div>
+        <p class="stat">250,000 <small>visits/mo</small></p>
+        <svg viewBox="0 0 280 110" style="width:100%;height:95px;">
+          <line x1="24" y1="12" x2="280" y2="12" stroke="#eef0f2"/>
+          <line x1="24" y1="45" x2="280" y2="45" stroke="#eef0f2"/>
+          <line x1="24" y1="78" x2="280" y2="78" stroke="#eef0f2"/>
+          <text x="0" y="15" class="axis-label">300K</text>
+          <text x="0" y="48" class="axis-label">150K</text>
+          <text x="0" y="81" class="axis-label">0</text>
+          <polyline points="30,68 60,64 90,58 120,60 150,52 180,50 210,38 240,30 270,26"
+            fill="none" stroke="var(--p1)" stroke-width="2.5"/>
+          <g>
+            <circle cx="30" cy="68" r="2.5" fill="var(--p2)"/>
+            <circle cx="90" cy="58" r="2.5" fill="var(--p2)"/>
+            <circle cx="150" cy="52" r="2.5" fill="var(--p2)"/>
+            <circle cx="210" cy="38" r="2.5" fill="var(--p2)"/>
+            <circle cx="270" cy="26" r="3.5" fill="var(--p2)"/>
+          </g>
+          <text x="255" y="20" class="bar-val">250K</text>
+          <text x="30" y="103" class="month-label">Jan</text>
+          <text x="90" y="103" class="month-label">Mar</text>
+          <text x="150" y="103" class="month-label">Jun</text>
+          <text x="210" y="103" class="month-label">Sep</text>
+          <text x="264" y="103" class="month-label">Dec</text>
+        </svg>
+      </div>
+
+      <!-- Ad spend ROAS -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">Ad spend ROAS</span>
+          <span class="badge">+0.8x</span>
+        </div>
+        <p class="stat">4.1x</p>
+        <svg viewBox="0 0 280 110" style="width:100%;height:95px;">
+          <line x1="24" y1="12" x2="280" y2="12" stroke="#eef0f2"/>
+          <line x1="24" y1="45" x2="280" y2="45" stroke="#eef0f2"/>
+          <line x1="24" y1="78" x2="280" y2="78" stroke="#eef0f2"/>
+          <text x="0" y="15" class="axis-label">6x</text>
+          <text x="0" y="48" class="axis-label">3x</text>
+          <text x="0" y="81" class="axis-label">0</text>
+          <!-- Google vs Meta paired bars, 6 months -->
+          <g>
+            <rect x="30" y="52" width="10" height="26" fill="var(--p1)"/>
+            <rect x="42" y="42" width="10" height="36" fill="var(--p3)"/>
+            <rect x="70" y="46" width="10" height="32" fill="var(--p1)"/>
+            <rect x="82" y="38" width="10" height="40" fill="var(--p3)"/>
+            <rect x="110" y="36" width="10" height="42" fill="var(--p1)"/>
+            <rect x="122" y="30" width="10" height="48" fill="var(--p3)"/>
+            <rect x="150" y="28" width="10" height="50" fill="var(--p1)"/>
+            <rect x="162" y="34" width="10" height="44" fill="var(--p3)"/>
+            <rect x="190" y="20" width="10" height="58" fill="var(--p1)"/>
+            <rect x="202" y="26" width="10" height="52" fill="var(--p3)"/>
+            <rect x="230" y="14" width="10" height="64" fill="var(--p1)"/>
+            <rect x="242" y="24" width="10" height="54" fill="var(--p3)"/>
+          </g>
+          <text x="225" y="10" class="bar-val">4.9x</text>
+          <text x="30" y="103" class="month-label">Jul</text>
+          <text x="110" y="103" class="month-label">Aug</text>
+          <text x="190" y="103" class="month-label">Sep</text>
+          <text x="230" y="103" class="month-label">Oct</text>
+        </svg>
+      </div>
+
+      <!-- Leads booked -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">Leads booked</span>
+          <span class="badge">+31</span>
+        </div>
+        <p class="stat">146 <small>this month</small></p>
+        <svg viewBox="0 0 280 110" style="width:100%;height:95px;">
+          <line x1="24" y1="12" x2="280" y2="12" stroke="#eef0f2"/>
+          <line x1="24" y1="45" x2="280" y2="45" stroke="#eef0f2"/>
+          <line x1="24" y1="78" x2="280" y2="78" stroke="#eef0f2"/>
+          <text x="0" y="15" class="axis-label">200</text>
+          <text x="0" y="48" class="axis-label">100</text>
+          <text x="0" y="81" class="axis-label">0</text>
+          <rect x="30" y="60" width="16" height="18" fill="var(--p1)"/>
+          <text x="30" y="57" class="bar-val">61</text>
+          <rect x="65" y="52" width="16" height="26" fill="var(--p1)"/>
+          <text x="65" y="49" class="bar-val">88</text>
+          <rect x="100" y="56" width="16" height="22" fill="var(--p1)"/>
+          <text x="100" y="53" class="bar-val">74</text>
+          <rect x="135" y="44" width="16" height="34" fill="var(--p1)"/>
+          <text x="135" y="41" class="bar-val">115</text>
+          <rect x="170" y="38" width="16" height="40" fill="var(--p1)"/>
+          <text x="170" y="35" class="bar-val">135</text>
+          <rect x="205" y="30" width="16" height="48" fill="var(--p1)"/>
+          <text x="203" y="27" class="bar-val">162</text>
+          <rect x="240" y="18" width="16" height="60" fill="var(--p2)"/>
+          <text x="238" y="15" class="bar-val">146</text>
+          <text x="30" y="103" class="month-label">May</text>
+          <text x="100" y="103" class="month-label">Jul</text>
+          <text x="170" y="103" class="month-label">Sep</text>
+          <text x="236" y="103" class="month-label">Nov</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="grid3">
+
+      <!-- Cost per click -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">Cost per click (CPC)</span>
+          <span class="badge">-$2.10</span>
+        </div>
+        <p class="stat">$5.00 <small>blended CPC</small></p>
+        <svg viewBox="0 0 280 110" style="width:100%;height:95px;">
+          <line x1="24" y1="12" x2="280" y2="12" stroke="#eef0f2"/>
+          <line x1="24" y1="45" x2="280" y2="45" stroke="#eef0f2"/>
+          <line x1="24" y1="78" x2="280" y2="78" stroke="#eef0f2"/>
+          <text x="0" y="15" class="axis-label">$10</text>
+          <text x="0" y="48" class="axis-label">$5</text>
+          <text x="0" y="81" class="axis-label">$0</text>
+          <polyline points="30,31 70,35 110,38 150,41 190,43 230,44 270,45"
+            fill="none" stroke="var(--p1)" stroke-width="2.5"/>
+          <circle cx="30" cy="31" r="2.5" fill="var(--p2)"/>
+          <circle cx="150" cy="41" r="2.5" fill="var(--p2)"/>
+          <circle cx="270" cy="45" r="3.5" fill="var(--p2)"/>
+          <text x="248" y="39" class="bar-val">$5.00</text>
+          <text x="30" y="103" class="month-label">May</text>
+          <text x="150" y="103" class="month-label">Aug</text>
+          <text x="255" y="103" class="month-label">Nov</text>
+        </svg>
+      </div>
+
+      <!-- Response time -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">Avg response time</span>
+          <span class="badge">-52s</span>
+        </div>
+        <p class="stat">38s <small>to first reply</small></p>
+        <svg viewBox="0 0 280 110" style="width:100%;height:95px;">
+          <line x1="24" y1="12" x2="280" y2="12" stroke="#eef0f2"/>
+          <line x1="24" y1="45" x2="280" y2="45" stroke="#eef0f2"/>
+          <line x1="24" y1="78" x2="280" y2="78" stroke="#eef0f2"/>
+          <text x="0" y="15" class="axis-label">2m</text>
+          <text x="0" y="48" class="axis-label">1m</text>
+          <text x="0" y="81" class="axis-label">0s</text>
+          <rect x="30" y="29" width="16" height="49" fill="var(--p3)"/>
+          <text x="24" y="26" class="bar-val">90s</text>
+          <rect x="65" y="42" width="16" height="36" fill="var(--p3)"/>
+          <text x="59" y="39" class="bar-val">66s</text>
+          <rect x="100" y="52" width="16" height="26" fill="var(--p1)"/>
+          <text x="94" y="49" class="bar-val">48s</text>
+          <rect x="135" y="55" width="16" height="23" fill="var(--p1)"/>
+          <text x="129" y="52" class="bar-val">42s</text>
+          <rect x="170" y="57" width="16" height="21" fill="var(--p1)"/>
+          <text x="164" y="54" class="bar-val">38s</text>
+          <rect x="205" y="57" width="16" height="21" fill="var(--p2)"/>
+          <text x="199" y="54" class="bar-val">38s</text>
+          <text x="30" y="103" class="month-label">Jun</text>
+          <text x="100" y="103" class="month-label">Aug</text>
+          <text x="170" y="103" class="month-label">Oct</text>
+        </svg>
+      </div>
+
+      <!-- Revenue attributed -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">Revenue attributed</span>
+          <span class="badge">+$6.2k</span>
+        </div>
+        <p class="stat">$51,459 <small>this month</small></p>
+        <svg viewBox="0 0 280 110" style="width:100%;height:95px;">
+          <line x1="24" y1="12" x2="280" y2="12" stroke="#eef0f2"/>
+          <line x1="24" y1="45" x2="280" y2="45" stroke="#eef0f2"/>
+          <line x1="24" y1="78" x2="280" y2="78" stroke="#eef0f2"/>
+          <text x="0" y="15" class="axis-label">$60K</text>
+          <text x="0" y="48" class="axis-label">$30K</text>
+          <text x="0" y="81" class="axis-label">$0</text>
+          <rect x="30" y="45" width="14" height="33" fill="var(--p1)"/>
+          <rect x="60" y="42" width="14" height="36" fill="var(--p1)"/>
+          <rect x="90" y="38" width="14" height="40" fill="var(--p1)"/>
+          <rect x="120" y="35" width="14" height="43" fill="var(--p1)"/>
+          <rect x="150" y="32" width="14" height="46" fill="var(--p1)"/>
+          <rect x="180" y="29" width="14" height="49" fill="var(--p1)"/>
+          <rect x="210" y="25" width="14" height="53" fill="var(--p1)"/>
+          <rect x="240" y="21" width="14" height="57" fill="var(--p2)"/>
+          <text x="228" y="17" class="bar-val">$51.5K</text>
+          <text x="30" y="103" class="month-label">Apr</text>
+          <text x="120" y="103" class="month-label">Jul</text>
+          <text x="210" y="103" class="month-label">Oct</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="grid3">
+      <!-- New leads to review -->
+      <div class="card">
+        <p class="list-title">New leads to review</p>
+        <p class="list-stat">33</p>
+        <div class="row"><span><i class="ti ti-user-circle lead"></i>View lead 1 - Acme Corp, PPC inquiry</span><i class="ti ti-arrow-right trail"></i></div>
+        <div class="row"><span><i class="ti ti-user-circle lead"></i>View lead 2 - Northwind, SEO audit</span><i class="ti ti-arrow-right trail"></i></div>
+        <div class="row cta"><span><i class="ti ti-checks lead"></i>Auto approve all</span><i class="ti ti-arrow-right trail"></i></div>
+      </div>
+
+      <!-- Tasks in progress -->
+      <div class="card">
+        <p class="list-title">Tasks in progress</p>
+        <p class="list-stat">14</p>
+        <div class="row"><span><i class="ti ti-progress lead"></i>Auditing 12 pages for entity gaps</span><i class="pending" aria-hidden="true"></i></div>
+        <div class="row"><span><i class="ti ti-progress lead"></i>Testing 4 ad creative variants</span><i class="pending" aria-hidden="true"></i></div>
+        <div class="row cta"><span><i class="ti ti-list-check lead"></i>View all 14 tasks in progress</span><i class="ti ti-arrow-right trail"></i></div>
+      </div>
+
+      <!-- Tasks completed -->
+      <div class="card">
+        <div class="card-head" style="margin-bottom:2px;">
+          <span class="list-title" style="margin:0;">Tasks completed</span>
+          <span class="badge">7d</span>
+        </div>
+        <p class="list-stat">7</p>
+        <div class="row done"><span><i class="ti ti-circle-check lead"></i>Booked 12 meetings overnight</span><span class="check-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,13 9,18 20,6"/></svg></span></div>
+        <div class="row done"><span><i class="ti ti-circle-check lead"></i>Cut wasted spend by $2,140</span><span class="check-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,13 9,18 20,6"/></svg></span></div>
+        <div class="row cta"><span><i class="ti ti-list-check lead"></i>View all completed tasks</span><i class="ti ti-arrow-right trail"></i></div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="view" id="view-tasks">
+<div class="main">
+    <div class="top-row">
+      <h1>Tasks</h1>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="progress"><i class="ti ti-loader-2"></i>In progress</button>
+        <button class="filter-btn" data-filter="upcoming"><i class="ti ti-calendar-time"></i>Upcoming</button>
+        <button class="filter-btn" data-filter="awaiting"><i class="ti ti-hourglass"></i>Awaiting approval</button>
+        <button class="filter-btn" data-filter="completed"><i class="ti ti-circle-check"></i>Completed</button>
+      </div>
+    </div>
+
+    <div id="task-list">
+
+      <!-- SEO / AEO / GEO agent -->
+      <div class="task-row" data-status="progress">
+        <span class="task-title">Mapping the topical authority cluster for your service pages</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-target-arrow"></i>Strategy</span>
+          <span class="tag status-progress"><i class="ti ti-loader-2"></i>In Progress</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="progress">
+        <span class="task-title">Running a technical crawl audit across 214 indexed URLs</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-search"></i>SEO</span>
+          <span class="tag status-progress"><i class="ti ti-loader-2"></i>In Progress</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="progress">
+        <span class="task-title">Building the entity graph so AI answer engines cite you</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-brain"></i>GEO</span>
+          <span class="tag status-progress"><i class="ti ti-loader-2"></i>In Progress</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="awaiting">
+        <span class="task-title">Refreshing meta titles on 58 underperforming pages</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-search"></i>SEO</span>
+          <span class="tag status-awaiting"><i class="ti ti-hourglass"></i>Awaiting Approval</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="upcoming">
+        <span class="task-title">Publishing next month's keyword gap report</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-file-search"></i>Research</span>
+          <span class="tag status-upcoming"><i class="ti ti-calendar-time"></i>Upcoming</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="completed">
+        <span class="task-title">Optimized 19 pages and landed 6 new featured snippets</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-search"></i>SEO</span>
+          <span class="tag status-completed"><i class="ti ti-check"></i>Completed</span>
+        </div>
+      </div>
+
+      <!-- Paid Ads agent -->
+      <div class="task-row" data-status="progress">
+        <span class="task-title">Testing 5 creative variants across your retargeting audience</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-ad-2"></i>Ads</span>
+          <span class="tag status-progress"><i class="ti ti-loader-2"></i>In Progress</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="progress">
+        <span class="task-title">Reallocating budget toward your top 3 performing campaigns</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-ad-2"></i>Ads</span>
+          <span class="tag status-progress"><i class="ti ti-loader-2"></i>In Progress</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="awaiting">
+        <span class="task-title">Launching a new Meta lookalike audience from top buyers</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-speakerphone"></i>Marketing</span>
+          <span class="tag status-awaiting"><i class="ti ti-hourglass"></i>Awaiting Approval</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="upcoming">
+        <span class="task-title">Scaling the Google Search brand campaign next cycle</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-ad-2"></i>Ads</span>
+          <span class="tag status-upcoming"><i class="ti ti-calendar-time"></i>Upcoming</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="completed">
+        <span class="task-title">Cut wasted ad spend by $2,140 this week</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-ad-2"></i>Ads</span>
+          <span class="tag status-completed"><i class="ti ti-check"></i>Completed</span>
+        </div>
+      </div>
+
+      <!-- Website / landing page agent -->
+      <div class="task-row" data-status="progress">
+        <span class="task-title">Split-testing the pricing page headline against 2 variants</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-adjustments"></i>CRO</span>
+          <span class="tag status-progress"><i class="ti ti-loader-2"></i>In Progress</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="progress">
+        <span class="task-title">Building 3 new landing pages for the Q4 product launch</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-speakerphone"></i>Marketing</span>
+          <span class="tag status-progress"><i class="ti ti-loader-2"></i>In Progress</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="awaiting">
+        <span class="task-title">Compressing images across 40 pages to lift page speed</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-adjustments"></i>CRO</span>
+          <span class="tag status-awaiting"><i class="ti ti-hourglass"></i>Awaiting Approval</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="upcoming">
+        <span class="task-title">Auditing mobile page speed scores site-wide</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-adjustments"></i>CRO</span>
+          <span class="tag status-upcoming"><i class="ti ti-calendar-time"></i>Upcoming</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="completed">
+        <span class="task-title">Shipped the redesigned checkout flow across all pages</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-adjustments"></i>CRO</span>
+          <span class="tag status-completed"><i class="ti ti-check"></i>Completed</span>
+        </div>
+      </div>
+
+      <!-- Lead conversion agent -->
+      <div class="task-row" data-status="progress">
+        <span class="task-title">Qualifying 6 inbound leads that came in this week</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-phone-call"></i>Sales</span>
+          <span class="tag status-progress"><i class="ti ti-loader-2"></i>In Progress</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="progress">
+        <span class="task-title">Following up on 4 calls received after business hours</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-phone-call"></i>Sales</span>
+          <span class="tag status-progress"><i class="ti ti-loader-2"></i>In Progress</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="awaiting">
+        <span class="task-title">Setting up a new objection-handling script for enterprise</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-target-arrow"></i>Strategy</span>
+          <span class="tag status-awaiting"><i class="ti ti-hourglass"></i>Awaiting Approval</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="upcoming">
+        <span class="task-title">Onboarding new routing rules for enterprise-tier leads</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-phone-call"></i>Sales</span>
+          <span class="tag status-upcoming"><i class="ti ti-calendar-time"></i>Upcoming</span>
+        </div>
+      </div>
+
+      <div class="task-row" data-status="completed">
+        <span class="task-title">Booked 12 meetings overnight without a single missed lead</span>
+        <div class="task-tags">
+          <span class="tag category"><i class="ti ti-phone-call"></i>Sales</span>
+          <span class="tag status-completed"><i class="ti ti-check"></i>Completed</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="empty-state" id="tasks-empty-state" style="display:none;">No tasks in this view yet.</div>
+  </div>
+  </div>
+  <div class="view" id="view-analytics">
+<div class="main">
+    <div class="top-row">
+      <h1>Analytics</h1>
+      <div class="filters">
+        <button class="filter-btn active">Last 30 days</button>
+        <button class="filter-btn">Last 90 days</button>
+        <button class="filter-btn">This year</button>
+      </div>
+    </div>
+
+    <h2 class="section-title">Traffic & rankings</h2>
+    <div class="grid3">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">Traffic by channel</span>
+          <span class="badge">+18.6%</span>
+        </div>
+        <p class="stat">250,000 <small>visits/mo</small></p>
+        <svg viewBox="0 0 280 110" style="width:100%;height:95px;">
+          <line x1="24" y1="12" x2="280" y2="12" stroke="#eef0f2"/>
+          <line x1="24" y1="45" x2="280" y2="45" stroke="#eef0f2"/>
+          <line x1="24" y1="78" x2="280" y2="78" stroke="#eef0f2"/>
+          <text x="0" y="15" class="axis-label">300K</text>
+          <text x="0" y="48" class="axis-label">150K</text>
+          <text x="0" y="81" class="axis-label">0</text>
+          <rect x="30" y="45" width="16" height="33" fill="var(--p1)"/>
+          <rect x="30" y="35" width="16" height="10" fill="var(--p3)"/>
+          <rect x="70" y="42" width="16" height="36" fill="var(--p1)"/>
+          <rect x="70" y="30" width="16" height="12" fill="var(--p3)"/>
+          <rect x="110" y="38" width="16" height="40" fill="var(--p1)"/>
+          <rect x="110" y="26" width="16" height="12" fill="var(--p3)"/>
+          <rect x="150" y="32" width="16" height="46" fill="var(--p1)"/>
+          <rect x="150" y="22" width="16" height="10" fill="var(--p3)"/>
+          <rect x="190" y="26" width="16" height="52" fill="var(--p1)"/>
+          <rect x="190" y="18" width="16" height="8" fill="var(--p3)"/>
+          <rect x="230" y="21" width="16" height="57" fill="var(--p1)"/>
+          <rect x="230" y="14" width="16" height="7" fill="var(--p3)"/>
+          <text x="30" y="103" class="month-label">Jan</text>
+          <text x="110" y="103" class="month-label">Apr</text>
+          <text x="190" y="103" class="month-label">Jul</text>
+          <text x="230" y="103" class="month-label">Oct</text>
+        </svg>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">Keyword rankings</span>
+          <span class="badge">+27</span>
+        </div>
+        <p class="stat">142 <small>in top 10</small></p>
+        <svg viewBox="0 0 280 110" style="width:100%;height:95px;">
+          <line x1="24" y1="12" x2="280" y2="12" stroke="#eef0f2"/>
+          <line x1="24" y1="45" x2="280" y2="45" stroke="#eef0f2"/>
+          <line x1="24" y1="78" x2="280" y2="78" stroke="#eef0f2"/>
+          <text x="0" y="15" class="axis-label">200</text>
+          <text x="0" y="48" class="axis-label">100</text>
+          <text x="0" y="81" class="axis-label">0</text>
+          <rect x="34" y="60" width="30" height="18" fill="var(--p2)"/>
+          <text x="34" y="57" class="bar-val">Top 3: 38</text>
+          <rect x="100" y="42" width="30" height="36" fill="var(--p1)"/>
+          <text x="94" y="39" class="bar-val">Top 10: 142</text>
+          <rect x="166" y="26" width="30" height="52" fill="#5dcaa5"/>
+          <text x="160" y="23" class="bar-val">Top 50: 268</text>
+          <rect x="232" y="20" width="30" height="58" fill="var(--navy-tint)"/>
+          <text x="220" y="17" class="bar-val" style="fill:var(--text-secondary);">Beyond: 301</text>
+        </svg>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">Conversion rate</span>
+          <span class="badge">+0.4pt</span>
+        </div>
+        <p class="stat">3.8% <small>visit to lead</small></p>
+        <svg viewBox="0 0 280 110" style="width:100%;height:95px;">
+          <line x1="24" y1="12" x2="280" y2="12" stroke="#eef0f2"/>
+          <line x1="24" y1="45" x2="280" y2="45" stroke="#eef0f2"/>
+          <line x1="24" y1="78" x2="280" y2="78" stroke="#eef0f2"/>
+          <text x="0" y="15" class="axis-label">6%</text>
+          <text x="0" y="48" class="axis-label">3%</text>
+          <text x="0" y="81" class="axis-label">0%</text>
+          <polyline points="30,62 70,58 110,54 150,48 190,42 230,36 270,30"
+            fill="none" stroke="var(--p1)" stroke-width="2.5"/>
+          <circle cx="30" cy="62" r="2.5" fill="var(--p2)"/>
+          <circle cx="150" cy="48" r="2.5" fill="var(--p2)"/>
+          <circle cx="270" cy="30" r="3.5" fill="var(--p2)"/>
+          <text x="248" y="24" class="bar-val">3.8%</text>
+          <text x="30" y="103" class="month-label">Jan</text>
+          <text x="150" y="103" class="month-label">Jun</text>
+          <text x="255" y="103" class="month-label">Dec</text>
+        </svg>
+      </div>
+    </div>
+
+    <h2 class="section-title">Paid performance</h2>
+    <div class="grid3">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">Cost per click (CPC)</span>
+          <span class="badge">-$2.10</span>
+        </div>
+        <p class="stat">$5.00 <small>blended CPC</small></p>
+        <svg viewBox="0 0 280 110" style="width:100%;height:95px;">
+          <line x1="24" y1="12" x2="280" y2="12" stroke="#eef0f2"/>
+          <line x1="24" y1="45" x2="280" y2="45" stroke="#eef0f2"/>
+          <line x1="24" y1="78" x2="280" y2="78" stroke="#eef0f2"/>
+          <text x="0" y="15" class="axis-label">$10</text>
+          <text x="0" y="48" class="axis-label">$5</text>
+          <text x="0" y="81" class="axis-label">$0</text>
+          <polyline points="30,31 70,35 110,38 150,41 190,43 230,44 270,45"
+            fill="none" stroke="var(--p1)" stroke-width="2.5"/>
+          <circle cx="30" cy="31" r="2.5" fill="var(--p2)"/>
+          <circle cx="150" cy="41" r="2.5" fill="var(--p2)"/>
+          <circle cx="270" cy="45" r="3.5" fill="var(--p2)"/>
+          <text x="248" y="39" class="bar-val">$5.00</text>
+          <text x="30" y="103" class="month-label">May</text>
+          <text x="150" y="103" class="month-label">Aug</text>
+          <text x="255" y="103" class="month-label">Nov</text>
+        </svg>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">Click-through rate</span>
+          <span class="badge">+0.6pt</span>
+        </div>
+        <p class="stat">4.2% <small>avg across campaigns</small></p>
+        <svg viewBox="0 0 280 110" style="width:100%;height:95px;">
+          <line x1="24" y1="12" x2="280" y2="12" stroke="#eef0f2"/>
+          <line x1="24" y1="45" x2="280" y2="45" stroke="#eef0f2"/>
+          <line x1="24" y1="78" x2="280" y2="78" stroke="#eef0f2"/>
+          <text x="0" y="15" class="axis-label">8%</text>
+          <text x="0" y="48" class="axis-label">4%</text>
+          <text x="0" y="81" class="axis-label">0%</text>
+          <rect x="30" y="55" width="16" height="23" fill="var(--p1)"/>
+          <rect x="65" y="50" width="16" height="28" fill="var(--p1)"/>
+          <rect x="100" y="48" width="16" height="30" fill="var(--p1)"/>
+          <rect x="135" y="42" width="16" height="36" fill="var(--p1)"/>
+          <rect x="170" y="40" width="16" height="38" fill="var(--p1)"/>
+          <rect x="205" y="38" width="16" height="40" fill="var(--p2)"/>
+          <text x="197" y="34" class="bar-val">4.2%</text>
+          <text x="30" y="103" class="month-label">Jun</text>
+          <text x="135" y="103" class="month-label">Sep</text>
+          <text x="205" y="103" class="month-label">Nov</text>
+        </svg>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label">Ad spend ROAS</span>
+          <span class="badge">+0.8x</span>
+        </div>
+        <p class="stat">4.1x</p>
+        <svg viewBox="0 0 280 110" style="width:100%;height:95px;">
+          <line x1="24" y1="12" x2="280" y2="12" stroke="#eef0f2"/>
+          <line x1="24" y1="45" x2="280" y2="45" stroke="#eef0f2"/>
+          <line x1="24" y1="78" x2="280" y2="78" stroke="#eef0f2"/>
+          <text x="0" y="15" class="axis-label">6x</text>
+          <text x="0" y="48" class="axis-label">3x</text>
+          <text x="0" y="81" class="axis-label">0</text>
+          <rect x="30" y="45" width="9" height="25" fill="var(--p1)"/><rect x="42" y="38" width="9" height="32" fill="var(--p3)"/>
+          <rect x="70" y="38" width="9" height="32" fill="var(--p1)"/><rect x="82" y="32" width="9" height="38" fill="var(--p3)"/>
+          <rect x="110" y="30" width="9" height="40" fill="var(--p1)"/><rect x="122" y="25" width="9" height="45" fill="var(--p3)"/>
+          <rect x="150" y="22" width="9" height="48" fill="var(--p1)"/><rect x="162" y="26" width="9" height="44" fill="var(--p3)"/>
+          <rect x="190" y="18" width="9" height="52" fill="var(--p1)"/><rect x="202" y="24" width="9" height="46" fill="var(--p3)"/>
+          <rect x="230" y="14" width="9" height="56" fill="var(--p1)"/><rect x="242" y="22" width="9" height="48" fill="var(--p3)"/>
+          <text x="225" y="10" class="bar-val">4.9x</text>
+          <text x="30" y="103" class="month-label">Jun</text>
+          <text x="150" y="103" class="month-label">Sep</text>
+          <text x="230" y="103" class="month-label">Nov</text>
+        </svg>
+      </div>
+    </div>
+
+    <h2 class="section-title">Traffic by source</h2>
+    <div class="card" style="padding:6px 18px;">
+      <div class="task-row" style="border:none; margin-bottom:0; border-bottom:0.5px solid var(--border); border-radius:0; padding:14px 0;">
+        <span class="task-title">Organic search</span>
+        <div style="display:flex; align-items:center; gap:14px; flex:1; max-width:420px; margin-left:24px;">
+          <div style="flex:1; height:8px; background:var(--navy-tint); border-radius:6px; overflow:hidden;"><div style="width:58%; height:100%; background:var(--p1);"></div></div>
+          <span class="task-meta" style="min-width:110px; text-align:right;">145,000 &middot; 58%</span>
+        </div>
+      </div>
+      <div class="task-row" style="border:none; margin-bottom:0; border-bottom:0.5px solid var(--border); border-radius:0; padding:14px 0;">
+        <span class="task-title">Paid search</span>
+        <div style="display:flex; align-items:center; gap:14px; flex:1; max-width:420px; margin-left:24px;">
+          <div style="flex:1; height:8px; background:var(--navy-tint); border-radius:6px; overflow:hidden;"><div style="width:22%; height:100%; background:var(--p1);"></div></div>
+          <span class="task-meta" style="min-width:110px; text-align:right;">55,000 &middot; 22%</span>
+        </div>
+      </div>
+      <div class="task-row" style="border:none; margin-bottom:0; border-bottom:0.5px solid var(--border); border-radius:0; padding:14px 0;">
+        <span class="task-title">Paid social</span>
+        <div style="display:flex; align-items:center; gap:14px; flex:1; max-width:420px; margin-left:24px;">
+          <div style="flex:1; height:8px; background:var(--navy-tint); border-radius:6px; overflow:hidden;"><div style="width:12%; height:100%; background:var(--p1);"></div></div>
+          <span class="task-meta" style="min-width:110px; text-align:right;">30,000 &middot; 12%</span>
+        </div>
+      </div>
+      <div class="task-row" style="border:none; margin-bottom:0; border-bottom:0.5px solid var(--border); border-radius:0; padding:14px 0;">
+        <span class="task-title">Direct</span>
+        <div style="display:flex; align-items:center; gap:14px; flex:1; max-width:420px; margin-left:24px;">
+          <div style="flex:1; height:8px; background:var(--navy-tint); border-radius:6px; overflow:hidden;"><div style="width:6%; height:100%; background:var(--p1);"></div></div>
+          <span class="task-meta" style="min-width:110px; text-align:right;">15,000 &middot; 6%</span>
+        </div>
+      </div>
+      <div class="task-row" style="border:none; margin-bottom:0; padding:14px 0;">
+        <span class="task-title">Referral</span>
+        <div style="display:flex; align-items:center; gap:14px; flex:1; max-width:420px; margin-left:24px;">
+          <div style="flex:1; height:8px; background:var(--navy-tint); border-radius:6px; overflow:hidden;"><div style="width:2%; height:100%; background:var(--p1);"></div></div>
+          <span class="task-meta" style="min-width:110px; text-align:right;">5,000 &middot; 2%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="view" id="view-files">
+<div class="main">
+    <div class="top-row">
+      <h1>Files</h1>
+      <div class="filters">
+        <button class="filter-btn active" data-ffilter="all">All files</button>
+        <button class="filter-btn" data-ffilter="reports">Reports</button>
+        <button class="filter-btn" data-ffilter="content">Content</button>
+        <button class="filter-btn" data-ffilter="creative">Ad creative</button>
+        <button class="filter-btn" data-ffilter="leads">Lead lists</button>
+      </div>
+    </div>
+
+    <div id="file-list">
+
+      <div class="file-row" data-cat="reports">
+        <div class="file-icon pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-2"/></svg>
+        </div>
+        <div class="file-info">
+          <div class="file-name">Technical SEO audit &ndash; 214 URLs.pdf</div>
+          <div class="file-meta">SEO &middot; 3.2 MB &middot; Updated 2 days ago</div>
+        </div>
+        <div class="file-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+      </div>
+
+      <div class="file-row" data-cat="reports">
+        <div class="file-icon csv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/></svg>
+        </div>
+        <div class="file-info">
+          <div class="file-name">Keyword gap report &ndash; November.csv</div>
+          <div class="file-meta">Research &middot; 640 KB &middot; Updated 5 days ago</div>
+        </div>
+        <div class="file-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+      </div>
+
+      <div class="file-row" data-cat="content">
+        <div class="file-icon doc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-2"/></svg>
+        </div>
+        <div class="file-info">
+          <div class="file-name">Meta title rewrites &ndash; 58 pages.docx</div>
+          <div class="file-meta">Content &middot; 210 KB &middot; Updated 1 day ago</div>
+        </div>
+        <div class="file-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+      </div>
+
+      <div class="file-row" data-cat="content">
+        <div class="file-icon doc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-2"/></svg>
+        </div>
+        <div class="file-info">
+          <div class="file-name">Topical authority content brief.docx</div>
+          <div class="file-meta">Content &middot; 340 KB &middot; Updated 3 days ago</div>
+        </div>
+        <div class="file-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+      </div>
+
+      <div class="file-row" data-cat="creative">
+        <div class="file-icon img">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+        </div>
+        <div class="file-info">
+          <div class="file-name">Retargeting creative set &ndash; variant A-E.zip</div>
+          <div class="file-meta">Ad creative &middot; 18.4 MB &middot; Updated 4 hours ago</div>
+        </div>
+        <div class="file-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+      </div>
+
+      <div class="file-row" data-cat="creative">
+        <div class="file-icon img">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+        </div>
+        <div class="file-info">
+          <div class="file-name">Meta lookalike audience creative.png</div>
+          <div class="file-meta">Ad creative &middot; 2.1 MB &middot; Updated 6 hours ago</div>
+        </div>
+        <div class="file-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+      </div>
+
+      <div class="file-row" data-cat="leads">
+        <div class="file-icon csv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/></svg>
+        </div>
+        <div class="file-info">
+          <div class="file-name">Inbound leads &ndash; this week.csv</div>
+          <div class="file-meta">Lead lists &middot; 88 KB &middot; Updated 3 hours ago</div>
+        </div>
+        <div class="file-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+      </div>
+
+      <div class="file-row" data-cat="reports">
+        <div class="file-icon pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-2"/></svg>
+        </div>
+        <div class="file-info">
+          <div class="file-name">Landing page speed audit.pdf</div>
+          <div class="file-meta">CRO &middot; 1.8 MB &middot; Updated 1 week ago</div>
+        </div>
+        <div class="file-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+      </div>
+
+      <div class="file-row" data-cat="content">
+        <div class="file-icon img">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+        </div>
+        <div class="file-info">
+          <div class="file-name">Q4 landing page mockup &ndash; pricing.png</div>
+          <div class="file-meta">Website &middot; 4.6 MB &middot; Updated 2 days ago</div>
+        </div>
+        <div class="file-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+      </div>
+
+      <div class="file-row" data-cat="leads">
+        <div class="file-icon csv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/></svg>
+        </div>
+        <div class="file-info">
+          <div class="file-name">Enterprise routing rules.csv</div>
+          <div class="file-meta">Lead lists &middot; 34 KB &middot; Updated yesterday</div>
+        </div>
+        <div class="file-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+      </div>
+
+    </div>
+
+    <div class="empty-state" id="files-empty-state" style="display:none;">No files in this category yet.</div>
+  </div>
+  </div>
+  <div class="view" id="view-recaps">
+<div class="main">
+    <div class="top-row">
+      <h1>Recaps</h1>
+      <div class="filters">
+        <button class="filter-btn active">Weekly</button>
+        <button class="filter-btn">Monthly</button>
+      </div>
+    </div>
+
+    <div class="recap-card">
+      <div class="recap-head">
+        <div>
+          <p class="recap-title">Week of Nov 18 &ndash; Nov 24</p>
+          <p class="recap-period">All 4 agents &middot; generated Nov 25</p>
+        </div>
+        <span class="badge">On track</span>
+      </div>
+      <div class="recap-stats">
+        <div>
+          <p class="recap-stat-label">Revenue attributed</p>
+          <p class="recap-stat-val up">$51,459</p>
+        </div>
+        <div>
+          <p class="recap-stat-label">Organic traffic</p>
+          <p class="recap-stat-val up">250,000</p>
+        </div>
+        <div>
+          <p class="recap-stat-label">Leads booked</p>
+          <p class="recap-stat-val up">146</p>
+        </div>
+        <div>
+          <p class="recap-stat-label">Ad spend ROAS</p>
+          <p class="recap-stat-val up">4.1x</p>
+        </div>
+      </div>
+      <ul class="recap-highlights">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,13 9,18 20,6"/></svg>Cut wasted ad spend by $2,140 by reallocating budget toward top campaigns</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,13 9,18 20,6"/></svg>Landed 6 new featured snippets across 19 optimized pages</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,13 9,18 20,6"/></svg>Booked 12 meetings overnight with zero missed after-hours leads</li>
+      </ul>
+      <div class="recap-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        View full recap
+      </div>
+    </div>
+
+    <div class="recap-card">
+      <div class="recap-head">
+        <div>
+          <p class="recap-title">Week of Nov 11 &ndash; Nov 17</p>
+          <p class="recap-period">All 4 agents &middot; generated Nov 18</p>
+        </div>
+        <span class="badge">On track</span>
+      </div>
+      <div class="recap-stats">
+        <div>
+          <p class="recap-stat-label">Revenue attributed</p>
+          <p class="recap-stat-val up">$45,280</p>
+        </div>
+        <div>
+          <p class="recap-stat-label">Organic traffic</p>
+          <p class="recap-stat-val up">231,400</p>
+        </div>
+        <div>
+          <p class="recap-stat-label">Leads booked</p>
+          <p class="recap-stat-val up">128</p>
+        </div>
+        <div>
+          <p class="recap-stat-label">Ad spend ROAS</p>
+          <p class="recap-stat-val up">3.7x</p>
+        </div>
+      </div>
+      <ul class="recap-highlights">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,13 9,18 20,6"/></svg>Shipped the redesigned checkout flow across all product pages</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,13 9,18 20,6"/></svg>Published the November keyword gap report with 40 new targets</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,13 9,18 20,6"/></svg>Tested 5 creative variants across the retargeting audience</li>
+      </ul>
+      <div class="recap-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        View full recap
+      </div>
+    </div>
+
+    <div class="recap-card">
+      <div class="recap-head">
+        <div>
+          <p class="recap-title">Week of Nov 4 &ndash; Nov 10</p>
+          <p class="recap-period">All 4 agents &middot; generated Nov 11</p>
+        </div>
+        <span class="badge down">Needs review</span>
+      </div>
+      <div class="recap-stats">
+        <div>
+          <p class="recap-stat-label">Revenue attributed</p>
+          <p class="recap-stat-val">$39,610</p>
+        </div>
+        <div>
+          <p class="recap-stat-label">Organic traffic</p>
+          <p class="recap-stat-val">219,850</p>
+        </div>
+        <div>
+          <p class="recap-stat-label">Leads booked</p>
+          <p class="recap-stat-val">104</p>
+        </div>
+        <div>
+          <p class="recap-stat-label">Ad spend ROAS</p>
+          <p class="recap-stat-val">3.1x</p>
+        </div>
+      </div>
+      <ul class="recap-highlights">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,13 9,18 20,6"/></svg>ROAS dipped on the Meta prospecting set &ndash; flagged for creative refresh</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,13 9,18 20,6"/></svg>Ran a technical crawl audit across 214 indexed URLs</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,13 9,18 20,6"/></svg>Compressed images across 40 pages, awaiting approval to publish</li>
+      </ul>
+      <div class="recap-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        View full recap
+      </div>
+    </div>
+  </div>
+  </div>
+  </div>
+</div>
+
+<script>
+  function showView(name) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + name).classList.add('active');
+    document.querySelectorAll('.nav-item[data-view]').forEach(item => {
+      item.classList.toggle('active', item.dataset.view === name);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  // Tasks filter tabs
+  (function(){
+    const buttons = document.querySelectorAll('#view-tasks .filter-btn[data-filter]');
+    const rows = document.querySelectorAll('#view-tasks .task-row');
+    const emptyState = document.getElementById('tasks-empty-state');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        let visibleCount = 0;
+        rows.forEach(row => {
+          const match = row.dataset.status === filter;
+          row.style.display = match ? 'flex' : 'none';
+          if (match) visibleCount++;
+        });
+        if (emptyState) emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+      });
+    });
+  })();
+
+  // Files filter tabs
+  (function(){
+    const fbuttons = document.querySelectorAll('#view-files .filter-btn[data-ffilter]');
+    const frows = document.querySelectorAll('#view-files .file-row');
+    const femptyState = document.getElementById('files-empty-state');
+    fbuttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        fbuttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.ffilter;
+        let visible = 0;
+        frows.forEach(row => {
+          const match = filter === 'all' || row.dataset.cat === filter;
+          row.style.display = match ? 'flex' : 'none';
+          if (match) visible++;
+        });
+        if (femptyState) femptyState.style.display = visible === 0 ? 'block' : 'none';
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
